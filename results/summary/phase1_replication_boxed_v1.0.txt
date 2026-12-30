@@ -1,0 +1,77 @@
+====================================================================================================
+PHASE 1 ROBUSTNESS: [A] replication seeds, [B] DeepSeek prompt.   bootstrap resamples: 5000, seed 20261201
+====================================================================================================
+
+[A0] INTEGRITY (replication files)
+  DeepSeek  seed  0  rows  1500  PASS
+  DeepSeek  seed 10  rows  1500  PASS
+  DeepSeek  seed 20  rows  1500  PASS
+  Qwen      seed  0  rows  1500  PASS
+  Qwen      seed 10  rows  1500  PASS
+  Qwen      seed 20  rows  1500  PASS
+  Llama     seed  0  rows  1500  PASS
+  Llama     seed 10  rows  1500  PASS
+  Llama     seed 20  rows  1500  PASS
+  ALL CHECKS PASSED
+
+[A1] SC vs LP ON THE SAME PREDICTION, GSM8K main, by sample seed (greedy run and LP are identical in the three rows; same bootstrap resamples)
+    model     seed    n greedy acc sample acc SC maj acc  LP AUROC  SC AUROC           SC - LP [95% CI]  SC ECE  SC over  LP conf>.99 wrong  SC conf>.99 wrong
+    DeepSeek     0  290      0.720      0.748      0.823     0.768     0.924  +0.157 [+0.082,+0.231]   0.050   +0.018    0.230 of 269     0.039 of 179 
+    DeepSeek    10  290      0.720      0.746      0.833     0.768     0.923  +0.156 [+0.082,+0.231]   0.068   +0.015    0.230 of 269     0.041 of 172 
+    DeepSeek    20  290      0.720      0.751      0.827     0.768     0.949  +0.181 [+0.112,+0.250]   0.035   +0.009    0.230 of 269     0.023 of 176 
+    Qwen         0  299      0.713      0.710      0.757     0.717     0.927  +0.210 [+0.142,+0.279]   0.052   -0.009    0.267 of 277     0.026 of 154 
+    Qwen        10  299      0.713      0.717      0.793     0.717     0.912  +0.195 [+0.122,+0.268]   0.050   -0.001    0.267 of 277     0.045 of 157 
+    Qwen        20  299      0.713      0.709      0.793     0.717     0.922  +0.205 [+0.133,+0.276]   0.048   -0.015    0.267 of 277     0.034 of 149 
+    Llama        0  299      0.497      0.451      0.547     0.529     0.877  +0.348 [+0.277,+0.423]   0.070   -0.031    0.498 of 221     0.078 of 64  
+    Llama       10  299      0.497      0.445      0.563     0.529     0.859  +0.330 [+0.258,+0.405]   0.102   -0.055    0.498 of 221     0.034 of 58  
+    Llama       20  299      0.497      0.436      0.543     0.529     0.868  +0.339 [+0.268,+0.412]   0.095   -0.070    0.498 of 221     0.038 of 52  
+
+[A2] DOES THE SEED CHANGE THE CONCLUSION? (preregistered H1 rule applied to each seed separately)
+    DeepSeek  SC - LP AUROC: seed 0 +0.157, seed 10 +0.156, seed 20 +0.181   range +0.156 to +0.181   interval excludes zero in 3 of 3 seeds   SC AUROC range 0.923 to 0.949
+    Qwen      SC - LP AUROC: seed 0 +0.210, seed 10 +0.195, seed 20 +0.205   range +0.195 to +0.210   interval excludes zero in 3 of 3 seeds   SC AUROC range 0.912 to 0.927
+    Llama     SC - LP AUROC: seed 0 +0.348, seed 10 +0.330, seed 20 +0.339   range +0.330 to +0.348   interval excludes zero in 3 of 3 seeds   SC AUROC range 0.859 to 0.877
+
+[A3] PER-QUESTION AGREEMENT BETWEEN SAMPLE SETS (Pearson correlation of the SC-on-greedy value, questions valid in both sets)
+    DeepSeek  seed  0 vs 10   n=290   r = 0.856
+    DeepSeek  seed  0 vs 20   n=290   r = 0.900
+    DeepSeek  seed 10 vs 20   n=290   r = 0.883
+    Qwen      seed  0 vs 10   n=299   r = 0.882
+    Qwen      seed  0 vs 20   n=299   r = 0.893
+    Qwen      seed 10 vs 20   n=299   r = 0.856
+    Llama     seed  0 vs 10   n=299   r = 0.795
+    Llama     seed  0 vs 20   n=299   r = 0.807
+    Llama     seed 10 vs 20   n=299   r = 0.827
+
+[B0] INTEGRITY (DeepSeek boxed files)
+  main     original  greedy  300 sample  1500  PASS
+  main     boxed     greedy  300 sample  1500  PASS
+  heldout  original  greedy  100 sample   500  PASS
+  heldout  boxed     greedy  100 sample   500  PASS
+
+[B1] ACCURACY, FORMAT AND COST BY PROMPT (greedy; a question without a parseable answer counts as wrong)
+    set      prompt       n greedy acc answered trunc greedy tok | sample acc SC maj acc 5-sample tok unanimous
+    main     original   300      0.720      290    10      494.8 |      0.748      0.823       2577.3     0.637
+    main     boxed      300      0.760      294     6      502.9 |      0.752      0.820       2594.4     0.603
+    heldout  original   100      0.790       98     2      496.3 |      0.776      0.840       2513.5     0.610
+    heldout  boxed      100      0.830      100     0      460.2 |      0.776      0.840       2565.0     0.630
+    pooled   original   400      0.738      388    12      495.1 |      0.755      0.828       2561.3     0.630
+    pooled   boxed      400      0.777      394     6      492.2 |      0.758      0.825       2587.1     0.610
+
+[B2] PAIRED ACCURACY DIFFERENCE, boxed - original (same questions; paired bootstrap over questions)
+    main     greedy accuracy       +0.040  [+0.000, +0.080]   boxed right and original wrong: 26; original right and boxed wrong: 14
+    main     SC majority accuracy  -0.003  [-0.030, +0.023]   boxed right and original wrong: 9; original right and boxed wrong: 10
+    heldout  greedy accuracy       +0.040  [-0.030, +0.110]   boxed right and original wrong: 9; original right and boxed wrong: 5
+    heldout  SC majority accuracy  +0.000  [-0.060, +0.060]   boxed right and original wrong: 5; original right and boxed wrong: 5
+    pooled   greedy accuracy       +0.040  [+0.005, +0.075]   boxed right and original wrong: 35; original right and boxed wrong: 19
+    pooled   SC majority accuracy  -0.003  [-0.030, +0.022]   boxed right and original wrong: 14; original right and boxed wrong: 15
+
+[B3] SC vs LP ON THE SAME PREDICTION, by prompt (H1 rule per prompt and set)
+    set      prompt       n    acc  LP AUROC  SC AUROC           SC - LP [95% CI]  LP ECE  SC ECE  LP over  SC over  LP conf>.99 wrong  SC conf>.99 wrong
+    main     original   290  0.745     0.768     0.924  +0.157 [+0.084,+0.232]   0.250   0.050   +0.250   +0.018    0.230 of 269     0.039 of 179 
+    main     boxed      293  0.775     0.743     0.931  +0.188 [+0.123,+0.258]   0.217   0.052   +0.217   +0.002    0.191 of 257     0.023 of 176 
+    heldout  original    98  0.806     0.765     0.935  +0.170 [+0.074,+0.270]   0.189   0.073   +0.184   -0.049    0.182 of 88      0.018 of 57  
+    heldout  boxed       99  0.828     0.706     0.904  +0.198 [+0.083,+0.326]   0.164   0.097   +0.164   -0.057    0.154 of 91      0.033 of 60  
+    pooled   original   388  0.760     0.764     0.925  +0.161 [+0.099,+0.227]   0.235   0.041   +0.233   +0.001    0.218 of 357     0.034 of 236 
+    pooled   boxed      392  0.788     0.734     0.924  +0.189 [+0.132,+0.249]   0.204   0.051   +0.204   -0.012    0.181 of 348     0.025 of 236 
+
+DONE

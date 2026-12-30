@@ -1,0 +1,26 @@
+  Qwen: resuming, 399 answers already rescored
+==============================================================================================================
+LP PRECISION (entry 24): float32 rescoring of the saved GSM8K greedy generations.  bootstrap 5000, seed 20261206
+==============================================================================================================
+
+  DeepSeek: 388 of 388 same-prediction answers rescored
+    rescoring against the stored bf16 log-probabilities (span tokens): mean abs difference 0.00045, max 0.0778; share of span tokens that are the float32 argmax 1.000
+    n=388  accuracy 0.760   AUROC  LP bf16 0.764   LP float32 0.765   SC 0.925
+    float32 minus bf16 LP +0.001 [-0.002,+0.004]   SC minus bf16 LP +0.161 [+0.100,+0.225]   SC minus float32 LP +0.160 [+0.099,+0.224]
+    Spearman correlation of the two LP versions 0.9992;  share of answers on different sides of 0.99: 0.003;  distinct LP values bf16 387 float32 387
+
+  Qwen: 399 of 399 same-prediction answers rescored
+    rescoring against the stored bf16 log-probabilities (span tokens): mean abs difference 0.00040, max 0.0801; share of span tokens that are the float32 argmax 0.999
+    n=399  accuracy 0.734   AUROC  LP bf16 0.720   LP float32 0.722   SC 0.929
+    float32 minus bf16 LP +0.002 [-0.001,+0.006]   SC minus bf16 LP +0.210 [+0.152,+0.270]   SC minus float32 LP +0.207 [+0.150,+0.268]
+    Spearman correlation of the two LP versions 0.9983;  share of answers on different sides of 0.99: 0.003;  distinct LP values bf16 398 float32 397
+
+  Llama: 399 of 399 same-prediction answers rescored
+    rescoring against the stored bf16 log-probabilities (span tokens): mean abs difference 0.02098, max 0.6475; share of span tokens that are the float32 argmax 0.988
+    n=399  accuracy 0.486   AUROC  LP bf16 0.532   LP float32 0.512   SC 0.878
+    float32 minus bf16 LP -0.020 [-0.031,-0.010]   SC minus bf16 LP +0.346 [+0.287,+0.409]   SC minus float32 LP +0.366 [+0.307,+0.429]
+    Spearman correlation of the two LP versions 0.9829;  share of answers on different sides of 0.99: 0.023;  distinct LP values bf16 389 float32 395
+
+  Precision account (entry 24): supported in 0 of 3 models (interval of SC minus float32 LP includes zero or lies below zero). NOT SUPPORTED.
+
+DONE

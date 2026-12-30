@@ -1,0 +1,2 @@
+id,difficulty,mode,seed,sample,prompt,max_new_tokens,tokens_used,truncated,got_final_answer,method,model_answer,answer_value,correct_answer,is_correct,conf_mean,conf_min,conf_first,conf_digits,span_tokens,seq_mean_logprob,mean_entropy,entropy_first_answer,entropy_span_mean
+arc_170,na,greedy,0,0,arc-boxed,4096,4096,True,False,truncated-no-answer,,,D,False,,,,,0,-0.009848868947026393,0.02356773731357202,,

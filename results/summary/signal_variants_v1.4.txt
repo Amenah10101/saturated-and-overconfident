@@ -1,0 +1,107 @@
+======================================================================================================================
+DOES LP ADD INFORMATION TO SC? (entry 29)  bootstrap resamples 5000, seed 20261212 + cell index.  Tie-break score = SC + 0.001 x LP.
+======================================================================================================================
+
+  GSM8K / DeepSeek   n=388  correct 295  wrong 93  accuracy 0.760
+    answers at each SC value (n, correct): 0.00: 39 (1), 0.20: 27 (6), 0.25: 3 (0), 0.40: 20 (9), 0.50: 2 (1), 0.60: 22 (14), 0.75: 1 (1), 0.80: 38 (35), 1.00: 236 (228)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.764 [0.708,0.817]
+      AUROC SC                       0.925 [0.888,0.959]
+      AUROC SC, ties broken by LP    0.946 [0.919,0.970]
+      tie-break minus SC (paired)    +0.0207 [+0.0070,+0.0364]  -> LP adds information
+      stratified AUROC of LP (same SC value)   0.746 [0.631,0.835]  -> above chance
+      AUROC of LP inside SC = 1                0.789 [0.661,0.903]  -> above chance
+      AUROC of LP inside SC < 1                0.584 [0.434,0.734]  -> indistinguishable from chance
+
+  GSM8K / Qwen   n=399  correct 293  wrong 106  accuracy 0.734
+    answers at each SC value (n, correct): 0.00: 53 (5), 0.20: 31 (8), 0.40: 28 (13), 0.50: 1 (0), 0.60: 28 (19), 0.75: 1 (1), 0.80: 62 (56), 1.00: 195 (191)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.720 [0.658,0.777]
+      AUROC SC                       0.929 [0.897,0.957]
+      AUROC SC, ties broken by LP    0.934 [0.902,0.960]
+      tie-break minus SC (paired)    +0.0044 [-0.0037,+0.0133]  -> no detectable addition
+      stratified AUROC of LP (same SC value)   0.573 [0.436,0.707]  -> indistinguishable from chance
+      AUROC of LP inside SC = 1                n/a  -> not evaluable  (n=195, correct 191: below the evaluability rule)
+      AUROC of LP inside SC < 1                0.589 [0.483,0.693]  -> indistinguishable from chance
+
+  GSM8K / Llama   n=399  correct 194  wrong 205  accuracy 0.486
+    answers at each SC value (n, correct): 0.00: 122 (6), 0.20: 57 (22), 0.25: 1 (0), 0.40: 35 (16), 0.50: 3 (3), 0.60: 49 (33), 0.75: 1 (0), 0.80: 50 (40), 1.00: 81 (74)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.532 [0.476,0.588]
+      AUROC SC                       0.878 [0.843,0.910]
+      AUROC SC, ties broken by LP    0.874 [0.837,0.907]
+      tie-break minus SC (paired)    -0.0041 [-0.0112,+0.0029]  -> no detectable addition
+      stratified AUROC of LP (same SC value)   0.449 [0.368,0.537]  -> indistinguishable from chance
+      AUROC of LP inside SC = 1                0.433 [0.116,0.758]  -> indistinguishable from chance
+      AUROC of LP inside SC < 1                0.452 [0.368,0.539]  -> indistinguishable from chance
+
+  TriviaQA / DeepSeek   n=428  correct 37  wrong 391  accuracy 0.086
+    answers at each SC value (n, correct): 0.00: 310 (3), 0.20: 49 (12), 0.25: 12 (2), 0.33: 2 (0), 0.40: 27 (6), 0.50: 1 (1), 0.60: 13 (8), 0.75: 3 (1), 0.80: 7 (2), 1.00: 4 (2)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.667 [0.566,0.766]
+      AUROC SC                       0.872 [0.813,0.921]
+      AUROC SC, ties broken by LP    0.892 [0.850,0.929]
+      tie-break minus SC (paired)    +0.0200 [-0.0004,+0.0466]  -> no detectable addition
+      stratified AUROC of LP (same SC value)   0.685 [0.493,0.797]  -> indistinguishable from chance
+      AUROC of LP inside SC = 1                n/a  -> not evaluable  (n=4, correct 2: below the evaluability rule)
+      AUROC of LP inside SC < 1                0.684 [0.490,0.797]  -> indistinguishable from chance
+
+  TriviaQA / Qwen   n=497  correct 124  wrong 373  accuracy 0.249
+    answers at each SC value (n, correct): 0.00: 98 (3), 0.20: 89 (8), 0.25: 1 (0), 0.40: 71 (7), 0.50: 1 (0), 0.60: 62 (13), 0.80: 60 (15), 1.00: 115 (78)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.864 [0.825,0.901]
+      AUROC SC                       0.833 [0.791,0.871]
+      AUROC SC, ties broken by LP    0.864 [0.823,0.901]
+      tie-break minus SC (paired)    +0.0310 [+0.0226,+0.0400]  -> LP adds information
+      stratified AUROC of LP (same SC value)   0.757 [0.695,0.815]  -> above chance
+      AUROC of LP inside SC = 1                0.790 [0.700,0.870]  -> above chance
+      AUROC of LP inside SC < 1                0.722 [0.637,0.807]  -> above chance
+
+  TriviaQA / Llama   n=452  correct 85  wrong 367  accuracy 0.188
+    answers at each SC value (n, correct): 0.00: 137 (5), 0.20: 66 (10), 0.25: 14 (2), 0.33: 6 (0), 0.40: 62 (10), 0.50: 11 (0), 0.60: 54 (16), 0.67: 4 (1), 0.75: 5 (2), 0.80: 41 (12), 1.00: 52 (27)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.616 [0.546,0.684]
+      AUROC SC                       0.759 [0.703,0.812]
+      AUROC SC, ties broken by LP    0.767 [0.710,0.818]
+      tie-break minus SC (paired)    +0.0075 [-0.0017,+0.0169]  -> no detectable addition
+      stratified AUROC of LP (same SC value)   0.568 [0.484,0.649]  -> indistinguishable from chance
+      AUROC of LP inside SC = 1                0.551 [0.385,0.712]  -> indistinguishable from chance
+      AUROC of LP inside SC < 1                0.573 [0.473,0.665]  -> indistinguishable from chance
+
+  ARC-Challenge / DeepSeek   n=404  correct 265  wrong 139  accuracy 0.656
+    answers at each SC value (n, correct): 0.00: 42 (5), 0.20: 18 (6), 0.25: 12 (3), 0.33: 8 (3), 0.40: 27 (10), 0.50: 18 (12), 0.60: 40 (23), 0.67: 8 (5), 0.75: 12 (6), 0.80: 50 (39), 1.00: 169 (153)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.550 [0.493,0.607]
+      AUROC SC                       0.825 [0.781,0.866]
+      AUROC SC, ties broken by LP    0.836 [0.795,0.875]
+      tie-break minus SC (paired)    +0.0116 [+0.0013,+0.0229]  -> LP adds information
+      stratified AUROC of LP (same SC value)   0.610 [0.514,0.695]  -> above chance
+      AUROC of LP inside SC = 1                0.698 [0.573,0.811]  -> above chance
+      AUROC of LP inside SC < 1                0.459 [0.365,0.552]  -> indistinguishable from chance
+
+  ARC-Challenge / Qwen   n=492  correct 368  wrong 124  accuracy 0.748
+    answers at each SC value (n, correct): 0.00: 18 (5), 0.20: 29 (8), 0.25: 1 (0), 0.40: 42 (16), 0.50: 1 (0), 0.60: 35 (24), 0.80: 75 (52), 1.00: 291 (263)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.763 [0.719,0.805]
+      AUROC SC                       0.787 [0.739,0.834]
+      AUROC SC, ties broken by LP    0.835 [0.797,0.871]
+      tie-break minus SC (paired)    +0.0479 [+0.0303,+0.0667]  -> LP adds information
+      stratified AUROC of LP (same SC value)   0.731 [0.666,0.787]  -> above chance
+      AUROC of LP inside SC = 1                0.761 [0.684,0.832]  -> above chance
+      AUROC of LP inside SC < 1                0.624 [0.528,0.715]  -> above chance
+
+  ARC-Challenge / Llama   n=431  correct 231  wrong 200  accuracy 0.536
+    answers at each SC value (n, correct): 0.00: 60 (12), 0.20: 27 (5), 0.25: 25 (10), 0.33: 12 (3), 0.40: 49 (18), 0.50: 37 (20), 0.60: 33 (17), 0.67: 14 (7), 0.75: 26 (18), 0.80: 53 (37), 1.00: 95 (84)
+    smallest gap between two SC values: 0.050
+      AUROC LP                       0.542 [0.486,0.598]
+      AUROC SC                       0.780 [0.736,0.821]
+      AUROC SC, ties broken by LP    0.781 [0.737,0.823]
+      tie-break minus SC (paired)    +0.0017 [-0.0044,+0.0077]  -> no detectable addition
+      stratified AUROC of LP (same SC value)   0.521 [0.444,0.595]  -> indistinguishable from chance
+      AUROC of LP inside SC = 1                0.576 [0.370,0.774]  -> indistinguishable from chance
+      AUROC of LP inside SC < 1                0.503 [0.429,0.580]  -> indistinguishable from chance
+
+----------------------------------------------------------------------------------------------------------------------
+COUNT OF CELLS BY READING OF (b) (a count, not a test; no correction for multiple comparisons): no detectable addition: 5, LP adds information: 4
+
+DONE

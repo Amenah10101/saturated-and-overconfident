@@ -1,0 +1,36 @@
+====================================================================================================
+H5 ON ARC-CHALLENGE: adaptive sampling vs fixed k   bootstrap 2000, seed 20261204
+====================================================================================================
+rule: stop after 2 samples if both agree; after 3 if 2 of 3 agree; otherwise 5. Decision (as before): supported if adaptive AURC is not worse than the fixed-k curve at the same tokens by more than 0.01 (interval upper end too).
+
+  ARC / DeepSeek   n=500   mean samples drawn by the adaptive rule: 2.90
+    policy       mean tokens accuracy    AURC
+    fixed k=1          899.1    0.562   0.357
+    fixed k=2         1792.0    0.620   0.276
+    fixed k=3         2637.7    0.648   0.240
+    fixed k=4         3459.1    0.668   0.204
+    fixed k=5         4316.4    0.678   0.186
+    adaptive          2712.2    0.662   0.251
+    adaptive AURC minus fixed-curve AURC at the same tokens = +0.0141 [-0.0034, +0.0313]  (cost saving against fixed k=5: 37.2%)   H5 NOT SUPPORTED
+
+  ARC / Qwen   n=500   mean samples drawn by the adaptive rule: 2.34
+    policy       mean tokens accuracy    AURC
+    fixed k=1          187.7    0.718   0.260
+    fixed k=2          402.5    0.740   0.177
+    fixed k=3          519.0    0.762   0.146
+    fixed k=4          643.1    0.768   0.134
+    fixed k=5          822.8    0.776   0.125
+    adaptive           458.3    0.764   0.173
+    adaptive AURC minus fixed-curve AURC at the same tokens = +0.0109 [+0.0031, +0.0193]  (cost saving against fixed k=5: 44.3%)   H5 NOT SUPPORTED
+
+  ARC / Llama   n=500   mean samples drawn by the adaptive rule: 3.21
+    policy       mean tokens accuracy    AURC
+    fixed k=1          245.6    0.454   0.468
+    fixed k=2          492.1    0.508   0.397
+    fixed k=3          738.5    0.552   0.311
+    fixed k=4          985.2    0.574   0.287
+    fixed k=5         1230.1    0.578   0.260
+    adaptive           792.5    0.574   0.326
+    adaptive AURC minus fixed-curve AURC at the same tokens = +0.0198 [-0.0055, +0.0452]  (cost saving against fixed k=5: 35.6%)   H5 NOT SUPPORTED
+
+DONE

@@ -1,0 +1,50 @@
+====================================================================================================
+H3: FORCED-ANSWER PROBES   bootstrap 5000 resamples, seed 20261204   (rules: PREREGISTRATION_v1.6.md entries 18 and 19)
+====================================================================================================
+
+  DeepSeek
+    greedy generations in the two sets: 400; probed (end marker found): 388; with a parseable forced answer at all five cuts (used below): 388; median reasoning length 160 tokens
+      cut  accuracy  AUROC LP  mean LP  LP>0.99  same as final answer
+       0%     0.116     0.750    0.527    0.008                 0.116
+      25%     0.139     0.730    0.619    0.026                 0.142
+      50%     0.180     0.765    0.700    0.059                 0.186
+      75%     0.369     0.752    0.814    0.116                 0.405
+     100%     0.686     0.748    0.962    0.763                 0.820
+    difference in AUROC, 100% minus earlier cut (negative = LP ranks better before the model finishes reasoning):
+      100% minus   0%: -0.002 [-0.094, +0.092]   interval includes zero
+      100% minus  25%: +0.017 [-0.078, +0.119]   interval includes zero
+      100% minus  50%: -0.017 [-0.103, +0.069]   interval includes zero
+      100% minus  75%: -0.004 [-0.072, +0.061]   interval includes zero
+
+  Qwen
+    greedy generations in the two sets: 400; probed (end marker found): 399; with a parseable forced answer at all five cuts (used below): 399; median reasoning length 270 tokens
+      cut  accuracy  AUROC LP  mean LP  LP>0.99  same as final answer
+       0%     0.138     0.668    0.510    0.003                 0.118
+      25%     0.078     0.677    0.606    0.010                 0.075
+      50%     0.118     0.650    0.707    0.065                 0.115
+      75%     0.416     0.762    0.838    0.148                 0.464
+     100%     0.749     0.713    0.993    0.937                 0.980
+    difference in AUROC, 100% minus earlier cut (negative = LP ranks better before the model finishes reasoning):
+      100% minus   0%: +0.045 [-0.051, +0.143]   interval includes zero
+      100% minus  25%: +0.035 [-0.070, +0.143]   interval includes zero
+      100% minus  50%: +0.063 [-0.035, +0.161]   interval includes zero
+      100% minus  75%: -0.050 [-0.122, +0.022]   interval includes zero
+
+  Llama
+    greedy generations in the two sets: 400; probed (end marker found): 399; with a parseable forced answer at all five cuts (used below): 396; median reasoning length 198 tokens
+      cut  accuracy  AUROC LP  mean LP  LP>0.99  same as final answer
+       0%     0.048     0.485    0.311    0.000                 0.056
+      25%     0.028     0.517    0.523    0.023                 0.040
+      50%     0.040     0.419    0.650    0.061                 0.056
+      75%     0.162     0.550    0.733    0.091                 0.212
+     100%     0.510     0.632    0.982    0.874                 0.914
+    difference in AUROC, 100% minus earlier cut (negative = LP ranks better before the model finishes reasoning):
+      100% minus   0%: +0.148 [+0.026, +0.272]   higher, interval above zero
+      100% minus  25%: +0.116 [-0.029, +0.271]   interval includes zero
+      100% minus  50%: +0.213 [+0.044, +0.366]   higher, interval above zero
+      100% minus  75%: +0.083 [-0.005, +0.172]   interval includes zero
+
+H3 decision: AUROC at 100 percent is lower than at an earlier cut, interval below zero, in 0 of 3 evaluated models.
+H3 NOT SUPPORTED.
+
+DONE

@@ -1,0 +1,22 @@
+==============================================================================================================
+COPYING TEST (entry 21): SC vs LP on GSM8K (main + held-out) answers with and without an earlier mention.  bootstrap resamples 5000, seed 20261205, margin 0.10
+==============================================================================================================
+
+  DeepSeek: span re-derivation reproduces 388 of 388 answered questions
+    no earlier mention  n=  39  accuracy 0.590  mean LP 0.9697  share LP>0.99 0.615  AUROC LP 0.432  SC 0.916  SC - LP +0.484 [+0.268,+0.689]
+    earlier mention     n= 349  accuracy 0.779  mean LP 0.9963  share LP>0.99 0.954  AUROC LP 0.776  SC 0.920  SC - LP +0.145 [+0.073,+0.220]
+    outcome on the subset without an earlier mention: gap persists
+
+  Qwen: span re-derivation reproduces 399 of 399 answered questions
+    no earlier mention  n=  28  accuracy 0.607  mean LP 0.9629  share LP>0.99 0.464  AUROC LP 0.396  SC 0.906  SC - LP +0.511 [+0.262,+0.752]
+    earlier mention     n= 371  accuracy 0.744  mean LP 0.9982  share LP>0.99 0.970  AUROC LP 0.728  SC 0.931  SC - LP +0.203 [+0.144,+0.263]
+    outcome on the subset without an earlier mention: gap persists
+
+  Llama: span re-derivation reproduces 399 of 399 answered questions
+    no earlier mention  n=  84  accuracy 0.524  mean LP 0.9256  share LP>0.99 0.083  AUROC LP 0.438  SC 0.870  SC - LP +0.433 [+0.278,+0.588]
+    earlier mention     n= 315  accuracy 0.476  mean LP 0.9917  share LP>0.99 0.917  AUROC LP 0.565  SC 0.878  SC - LP +0.313 [+0.250,+0.377]
+    outcome on the subset without an earlier mention: gap persists
+
+  OVERALL (entry 21): CONTRADICTED (the gap persists in at least two models)
+
+DONE

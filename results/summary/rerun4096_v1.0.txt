@@ -1,0 +1,66 @@
+====================================================================================================
+GREEDY GENERATIONS THAT HIT THE 2048-TOKEN CAP, RERUN WITH A 4096-TOKEN CAP (sensitivity analysis; 2048 results stay primary)
+====================================================================================================
+
+[0] INTEGRITY
+  DeepSeek  gsm8k-main      10 rows  PASS
+  DeepSeek  gsm8k-heldout    2 rows  PASS
+  DeepSeek  triviaqa        56 rows  PASS
+  DeepSeek  arc             93 rows  PASS
+  Qwen      gsm8k-main       1 rows  PASS
+  Qwen      gsm8k-heldout  no truncated greedy generation, nothing to rerun
+  Qwen      triviaqa       no truncated greedy generation, nothing to rerun
+  Qwen      arc              1 rows  PASS
+  Llama     gsm8k-main       1 rows  PASS
+  Llama     gsm8k-heldout  no truncated greedy generation, nothing to rerun
+  Llama     triviaqa         1 rows  PASS
+  Llama     arc            no truncated greedy generation, nothing to rerun
+  ALL CHECKS PASSED
+
+[1] OUTCOME (rerun rows only)
+    model     set            rerun finished no answer at 4096  correct of finished  median tokens of finished
+    DeepSeek  gsm8k-main        10        0                10              0 of 0                          nan
+    DeepSeek  gsm8k-heldout      2        1                 1              1 of 1                         2858
+    DeepSeek  triviaqa          56        0                56              0 of 0                          nan
+    DeepSeek  arc               93        1                92              1 of 1                         2307
+    Qwen      gsm8k-main         1        0                 1              0 of 0                          nan
+    Qwen      arc                1        0                 1              0 of 0                          nan
+    Llama     gsm8k-main         1        1                 0              0 of 1                          297
+    Llama     triviaqa           1        1                 0              0 of 1                          283
+
+[2] REPRODUCTION: does the rerun repeat the original generation for its first 2048 tokens?
+    Direct comparison of token ids when the original token file is available; otherwise the mean log-probability and mean entropy of the
+    first 2048 rerun tokens are compared with the values stored for the original run (identical generations give identical values).
+    model     set            method         identical different   details
+    DeepSeek  gsm8k-main     token ids             10         0   all rerun generations repeat the original
+    DeepSeek  gsm8k-heldout  token ids              2         0   all rerun generations repeat the original
+    DeepSeek  triviaqa       token ids             56         0   all rerun generations repeat the original
+    DeepSeek  arc            token ids             93         0   all rerun generations repeat the original
+    Qwen      gsm8k-main     token ids              1         0   all rerun generations repeat the original
+    Qwen      arc            token ids              1         0   all rerun generations repeat the original
+    Llama     gsm8k-main     token ids              0         1   easy_100: first different token at position 41 (token probability 0.4742 original, 0.4777 rerun)
+    Llama     triviaqa       token ids              0         1   trivia_445: first different token at position 2 (token probability 0.5493 original, 0.5389 rerun)
+
+[3] SENSITIVITY: greedy accuracy with the rerun results substituted for the truncated rows (a missing answer counts as wrong)
+    model     set               n  original  substituted  change  questions now right  only reproduced reruns
+    DeepSeek  gsm8k-main      300     0.720        0.720  +0.000                    0                   0.720
+    DeepSeek  gsm8k-heldout   100     0.790        0.800  +0.010                    1                   0.800
+    DeepSeek  triviaqa        500     0.074        0.074  +0.000                    0                   0.074
+    DeepSeek  arc             500     0.532        0.532  +0.000                    0                   0.532
+    Qwen      gsm8k-main      300     0.713        0.713  +0.000                    0                   0.713
+    Qwen      arc             500     0.736        0.736  +0.000                    0                   0.736
+    Llama     gsm8k-main      300     0.497        0.497  +0.000                    0                   0.497
+    Llama     triviaqa        500     0.170        0.170  +0.000                    0                   0.170
+
+[4] REPETITION in the rerun rows that still have no answer: share of distinct 10-token windows between token 2048 and 4096 (1.0 = no repeats)
+    model     set             rows  median distinct share  rows below 0.2   (the first 2048 tokens of the same rows, median)
+    DeepSeek  gsm8k-main        10                  0.272         4 of 10    (0.735)
+    DeepSeek  gsm8k-heldout      1                  0.413         0 of 1     (0.700)
+    DeepSeek  triviaqa          56                  0.059        55 of 56    (0.291)
+    DeepSeek  arc               92                  0.071        87 of 92    (0.465)
+    Qwen      gsm8k-main         1                  0.136         1 of 1     (0.304)
+    Qwen      arc                1                  0.010         1 of 1     (0.140)
+    Llama     gsm8k-main         0
+    Llama     triviaqa           0
+
+DONE

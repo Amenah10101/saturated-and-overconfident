@@ -1,0 +1,3 @@
+id,difficulty,mode,seed,sample,prompt,max_new_tokens,tokens_used,truncated,got_final_answer,method,model_answer,answer_value,correct_answer,is_correct,conf_mean,conf_min,conf_first,conf_digits,span_tokens,seq_mean_logprob,mean_entropy,entropy_first_answer,entropy_span_mean
+heldout_easy_17,easy,greedy,0,0,original,4096,2858,False,True,boxed,15,15.0,15,True,0.9998181427993837,0.9996662062353423,0.9996662062353423,0.9998181427993837,2,-0.23150603194871272,0.5095667509985587,0.0035688900388777256,0.00198428297881037
+heldout_easy_25,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,83,False,,,,,0,-0.2179965189891845,0.4929736312624172,,

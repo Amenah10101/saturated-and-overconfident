@@ -1,0 +1,31 @@
+table,model,set,rerun,finished,no_answer,correct_of_finished,median_tokens_finished,method,identical,different,n,acc_original,acc_substituted,now_right,right_before_wrong_now,acc_reproduced_only,rows,median_distinct_late,below_cut,median_distinct_early
+outcome,DeepSeek,gsm8k-main,10.0,0.0,10.0,0.0,,,,,,,,,,,,,,
+outcome,DeepSeek,gsm8k-heldout,2.0,1.0,1.0,1.0,2858.0,,,,,,,,,,,,,
+outcome,DeepSeek,triviaqa,56.0,0.0,56.0,0.0,,,,,,,,,,,,,,
+outcome,DeepSeek,arc,93.0,1.0,92.0,1.0,2307.0,,,,,,,,,,,,,
+outcome,Qwen,gsm8k-main,1.0,0.0,1.0,0.0,,,,,,,,,,,,,,
+outcome,Qwen,arc,1.0,0.0,1.0,0.0,,,,,,,,,,,,,,
+outcome,Llama,gsm8k-main,1.0,1.0,0.0,0.0,297.0,,,,,,,,,,,,,
+outcome,Llama,triviaqa,1.0,1.0,0.0,0.0,283.0,,,,,,,,,,,,,
+reproduction,DeepSeek,gsm8k-main,,,,,,token ids,10.0,0.0,,,,,,,,,,
+reproduction,DeepSeek,gsm8k-heldout,,,,,,token ids,2.0,0.0,,,,,,,,,,
+reproduction,DeepSeek,triviaqa,,,,,,token ids,56.0,0.0,,,,,,,,,,
+reproduction,DeepSeek,arc,,,,,,token ids,93.0,0.0,,,,,,,,,,
+reproduction,Qwen,gsm8k-main,,,,,,token ids,1.0,0.0,,,,,,,,,,
+reproduction,Qwen,arc,,,,,,token ids,1.0,0.0,,,,,,,,,,
+reproduction,Llama,gsm8k-main,,,,,,token ids,0.0,1.0,,,,,,,,,,
+reproduction,Llama,triviaqa,,,,,,token ids,0.0,1.0,,,,,,,,,,
+sensitivity,DeepSeek,gsm8k-main,,,,,,,,,300.0,0.72,0.72,0.0,0.0,0.72,,,,
+sensitivity,DeepSeek,gsm8k-heldout,,,,,,,,,100.0,0.79,0.8,1.0,0.0,0.8,,,,
+sensitivity,DeepSeek,triviaqa,,,,,,,,,500.0,0.074,0.074,0.0,0.0,0.074,,,,
+sensitivity,DeepSeek,arc,,,,,,,,,500.0,0.532,0.532,0.0,0.0,0.532,,,,
+sensitivity,Qwen,gsm8k-main,,,,,,,,,300.0,0.7133333333333334,0.7133333333333334,0.0,0.0,0.7133333333333334,,,,
+sensitivity,Qwen,arc,,,,,,,,,500.0,0.736,0.736,0.0,0.0,0.736,,,,
+sensitivity,Llama,gsm8k-main,,,,,,,,,300.0,0.49666666666666665,0.49666666666666665,0.0,0.0,0.49666666666666665,,,,
+sensitivity,Llama,triviaqa,,,,,,,,,500.0,0.17,0.17,0.0,0.0,0.17,,,,
+repetition,DeepSeek,gsm8k-main,,,,,,,,,,,,,,,10.0,0.2724374693477195,4.0,0.7354095144678765
+repetition,DeepSeek,gsm8k-heldout,,,,,,,,,,,,,,,1.0,0.41343795978420794,0.0,0.6998528690534576
+repetition,DeepSeek,triviaqa,,,,,,,,,,,,,,,56.0,0.058852378616969105,55.0,0.2908288376655223
+repetition,DeepSeek,arc,,,,,,,,,,,,,,,92.0,0.07062285434036292,87.0,0.46468857282981857
+repetition,Qwen,gsm8k-main,,,,,,,,,,,,,,,1.0,0.13585090730750368,1.0,0.3040706228543404
+repetition,Qwen,arc,,,,,,,,,,,,,,,1.0,0.00980872976949485,1.0,0.13977439921530163

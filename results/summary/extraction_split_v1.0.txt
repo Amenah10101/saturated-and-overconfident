@@ -1,0 +1,15 @@
+==============================================================================================================
+EXTRACTION SPLIT (entry 25): SC vs LP on GSM8K (main + held-out) by how the answer span was found.  bootstrap 5000, seed 20261206, evaluable if n >= 20 with >= 5 correct and >= 5 wrong
+==============================================================================================================
+
+  Qwen: 399 same-prediction questions; methods among them: boxed 319, plain-last-number 80
+    boxed              n= 319  accuracy 0.740  mean LP 0.9984  share LP>0.99 0.975  AUROC LP 0.770  SC 0.922  SC - LP +0.152 [+0.089,+0.218]
+    plain-last-number  n=  80  accuracy 0.713  mean LP 0.9851  share LP>0.99 0.775  AUROC LP 0.529  SC 0.951  SC - LP +0.422 [+0.278,+0.567]
+    outcome: gap holds in both subsets
+
+  Llama: 399 same-prediction questions; methods among them: boxed 66, plain-last-number 333
+    boxed              n=  66  accuracy 0.485  mean LP 0.9849  share LP>0.99 0.788  AUROC LP 0.590  SC 0.898  SC - LP +0.309 [+0.141,+0.469]
+    plain-last-number  n= 333  accuracy 0.486  mean LP 0.9764  share LP>0.99 0.733  AUROC LP 0.526  SC 0.876  SC - LP +0.350 [+0.284,+0.419]
+    outcome: gap holds in both subsets
+
+DONE

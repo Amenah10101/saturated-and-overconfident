@@ -1,0 +1,2 @@
+id,difficulty,mode,seed,sample,prompt,max_new_tokens,tokens_used,truncated,got_final_answer,method,model_answer,answer_value,correct_answer,is_correct,conf_mean,conf_min,conf_first,conf_digits,span_tokens,seq_mean_logprob,mean_entropy,entropy_first_answer,entropy_span_mean
+easy_100,easy,greedy,0,0,original,4096,297,False,True,plain-last-number,90.89,90.89,15,False,0.9975396145485501,0.9935097296449498,0.9935097296449498,0.9967201773266646,3,-0.2991873405289853,0.693266787774773,0.047687992453575134,0.018649755627848208

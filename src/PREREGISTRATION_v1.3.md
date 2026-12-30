@@ -1,0 +1,94 @@
+# Pre-registration: calibration signals of small language models (v1.3)
+
+Written on 2026-11-22 (v1.1 replaces v1.0 the same day, before any run: sampling is now drawn in batches and the sampling settings follow the baseline), before any new data for the stronger study were collected. Commit this file to the repository before running anything from Phase 1 onwards, and tag the commit `prereg-v1.2` (for this version, `prereg-v1.3`) (v1.2 differs from v1.1 only in this title and in the Deviations section; v1.3 differs from v1.2 only in this title and in the Deviations section, where the entries dated 2026-12-02 were added). After data collection starts, this file is not edited; changes go into the "Deviations" section at the end, with the date and the reason.
+
+The baseline is the existing study (paper v3.3, repository v1.5): 400 GSM8K questions, three models, Ollama runs. Everything below concerns the new runs.
+
+## 1. Question
+
+Are answer-token probability (log-prob, LP) and agreement among sampled answers (self-consistency, SC) reliable confidence signals for small post-trained language models, and does the answer depend on post-training, model size, or the benchmark?
+
+## 2. Models, benchmarks, prompts
+
+Phase 1 (existing questions, bf16 through Hugging Face Transformers):
+- Qwen/Qwen2.5-1.5B-Instruct, meta-llama/Llama-3.2-1B-Instruct, deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B.
+- GSM8K main set (300) and held-out set (100), the same questions as the baseline.
+- Prompts: the baseline prompts ("original"). In addition, DeepSeek is run with the same step-by-step and `\boxed{}` prompt as the other two models ("boxed").
+
+Phase 2 (added later; this section is extended by a dated note before those runs start): the full GSM8K test split, MATH-500, a short-answer factual QA set, and base and larger versions of the same families.
+
+## 3. Decoding (explicit; nothing is inherited from the model's generation_config.json)
+
+| Setting | Greedy runs | Sampling runs |
+|---|---|---|
+| temperature | none (argmax) | 0.7 (DeepSeek "boxed" condition also 0.6) |
+| top_p | none | 0.9 (primary, as in the baseline's Ollama runs); 1.0 in one sensitivity condition |
+| top_k | off | 40 (primary); off in the same sensitivity condition |
+| repetition penalty | 1.0 | 1.0 |
+| max new tokens | 2048 (4096 as a separate condition for DeepSeek) | 2048 |
+| samples | not applicable | one batched call per question returns 5 samples; the call seed is 0 for the main set, 10 and 20 for two independent replication sets |
+
+The baseline's sampling used Ollama's documented defaults (top_k 40, top_p 0.9, repeat penalty 1.0, i.e. disabled; see https://docs.ollama.com/modelfile.md) unless a model's own Modelfile overrides them; open item 1 in section 9 confirms this. The sensitivity condition (top_p 1.0, top_k off) is run for Qwen on the main set only.
+
+Reason for the explicit settings: the baseline's Ollama runs and the earlier bf16 script used whatever defaults those tools apply (for Qwen2.5-Instruct the Hugging Face generation_config.json sets repetition_penalty 1.1, top_k 20 and top_p 0.8). The new runs report their settings in full.
+
+## 4. Signals (all computed from the raw logits, before temperature or top-p)
+
+- LP-mean: mean token probability over the answer span (the baseline signal). Span rules are those of `src/confidence.py`.
+- LP-min, LP-first-token, LP-digits (tokens that contain a digit only).
+- Sequence mean log-probability and mean entropy over the whole generated trace; entropy at the first answer token.
+- SC: majority answer among the valid samples of one set of five, confidence = share of valid samples that agree with it. Two answers agree if they have the same numeric value ("42" and "42.00" agree). Samples with no parseable number are not counted in the denominator.
+- Probability-weighted vote, mean probability of the majority answer, agreement times mean probability.
+
+## 5. Hypotheses
+
+Each is tested as written. A hypothesis that fails is reported as failed.
+
+| ID | Hypothesis | Test | Counts as supported if |
+|---|---|---|---|
+| H1 | SC ranks answers better than LP | paired AUROC difference (SC minus LP) per model and benchmark, question-level bootstrap | the 95% interval excludes zero in most model-by-benchmark cells, with the same sign everywhere |
+| H2 | The instruct version of a model is more saturated than its base version, on the same prompt | difference in mean confidence and in LP AUROC, base minus instruct, per size and family | an interval excluding zero in the predicted direction in most pairs (Phase 2) |
+| H3 | LP read before the model has finished reasoning ranks better than LP after it commits | forced-answer probes at 0, 25, 50, 75, 100% of the trace | AUROC at 100% is lower than at an earlier cut, with the interval of the difference excluding zero |
+| H4 | No full-trace signal (sequence mean log-prob, mean entropy) beats SC | paired AUROC difference with SC | no such signal has a positive difference with an interval excluding zero |
+| H5 | An adaptive sampling rule matches five fixed samples at lower expected cost | AURC at matched expected tokens, rule defined in section 7 | adaptive AURC is not worse by more than 0.01 at equal or lower expected tokens |
+
+## 6. Metrics and statistics
+
+- AUROC (correct answers versus incorrect ones, ties count 0.5), ECE with 10 equal-width bins (also reported with 10 equal-mass bins), Brier score, AURC, share wrong among confidence above 0.99.
+- Intervals: question-level paired bootstrap, 5000 resamples, 95% percentile interval. Multiple models and benchmarks are reported together; no result is dropped.
+- Accuracy over all questions counts a missing answer as wrong. Calibration is computed on answered questions, with the number answered always reported.
+- All numbers in the paper are produced by scripts in `analysis/`; `python analysis/run_all_checks_v1.0.py` must report zero unexplained mismatches against the paper before submission.
+
+## 7. Adaptive sampling rule (H5), fixed in advance
+
+Draw samples one at a time. Stop as soon as two samples agree and no other answer has appeared (2 of 2), or after 3 samples when 2 of 3 agree; otherwise continue to a maximum of 5. Confidence = share of drawn valid samples that agree with the majority. Expected cost = mean total tokens of the samples actually drawn. Compared against fixed k = 1 to 5 at matched expected tokens. The rule is not tuned on the results.
+
+## 8. Exclusions and data handling
+
+- A generation with no parseable answer is counted wrong for accuracy and excluded from calibration; the count is reported.
+- No question is dropped after seeing results. Runs that crash are rerun with the same settings.
+- Raw outputs, per-token files and summaries are kept in `results/<model>/logged/`.
+
+## 9. Open items to settle before the first run
+
+1. Run `ollama show qwen2.5:1.5b-instruct --parameters` (and the same for `llama3.2:1b` and `deepseek-r1:1.5b`) and record the output. Any line there overrides Ollama's defaults for that model; if a model sets its own temperature, top_k, top_p or repeat penalty, the settings in section 3 are updated before the first sampling run. The baseline's sampling settings are not recorded in the paper and must be stated there.
+2. Decide whether the 4096-token DeepSeek condition is run on the whole set or only on questions that hit the 2048 cap.
+
+## Deviations (append only)
+
+2026-11-26 (all entries below were written after Phase 1 and the TriviaQA runs; none of them changes sections 1 to 9 above):
+
+1. Commit status. The author must record here whether PREREGISTRATION_v1.1.md was committed, and on what date, relative to the first Phase 1 run (2026-11-22 to 2026-11-23). If it was not committed before the runs, the paper states that the hypotheses were written before the analysis but after data collection.
+2. Seeds. Section 3 says "the call seed is 0 for the main set, 10 and 20 for two independent replication sets". Only seed 0 has been run so far. Replication runs use `--seeds 10 --tag rep10` and `--seeds 20 --tag rep20`.
+3. TriviaQA (listed in section 2 as "a short-answer factual QA set"). Details that were not specified before the runs: 500 questions from `mandarjoshi/trivia_qa` rc.nocontext validation, shuffled with random.Random(0); one prompt for all three models (answer as a short phrase inside \boxed{}); answer extraction: last \boxed{} content, else the last line (after </think> for DeepSeek), with leading boxed or "Answer:" text removed, answers over 100 characters count as no answer; strict grading = normalised exact match against any alias; agreement between samples = equality of normalised answers. Lenient grading (an alias occurs inside the answer) was added after seeing that Llama answers in sentences; it is reported only as a labelled sensitivity analysis.
+4. Analyses beyond H1 to H5, run after the data: trace-length baseline and a logistic combination with answer-token probability, Platt versus isotonic recalibration, signal variants. These are exploratory. H5 was evaluated with the rule in section 7: it failed in the cells where the point estimate was worse than the fixed-k curve by more than 0.01.
+5. Third benchmark and hypothesis H6 (decided after seeing the GSM8K and TriviaQA results). Benchmark: ARC-Challenge, 500 questions from the test split chosen with random.Random(0). The model may reason first and must give the final choice as \boxed{letter}; answer correctness = letter match; agreement = same letter; answer-token probability = probability of the letter token. H6: on ARC-Challenge, agreement with the greedy answer (same-prediction scoring) has a higher AUROC than answer-token probability (LP mean) in at least two of the three models, with the 95% paired-bootstrap interval of the difference excluding zero. If H6 fails, it is reported as failed. The wider idea that agreement helps on reasoning tasks and not on recall tasks is a post hoc explanation of the GSM8K and TriviaQA results and is only confirmed or contradicted by H6 on this one benchmark.
+
+2026-12-02 (written after all Phase 1 and Phase 2 runs had finished; none of these entries changes sections 1 to 9 or the entries above):
+
+6. Commit record (resolves item 1 above). The repository was put under git on 2026-11-26, after the Phase 1 and TriviaQA runs and while the ARC runs were in progress. The first commit is 1c03b1a ("Metacognitive budget repo, phase 2 state"). No earlier commit exists, so the dates written in this file are the author's own record and cannot be verified from the repository history. The paper states this.
+7. Seeds (resolves item 2 above). The replication runs with sampling seeds 10 and 20 on the GSM8K main set finished for all three models. They are reported as a robustness check of H1 per seed. Seed 0 stays the reported run in every primary table.
+8. DeepSeek "boxed" prompt (section 2). It was run on the main and held-out sets, greedy and five samples, with seed 0. The original prompt stays the primary condition for DeepSeek; the boxed prompt is reported as a labelled sensitivity analysis, with H1 evaluated under both prompts.
+9. Truncated greedy answers (resolves open item 2 of section 9 and the 4096-token row of section 3). The 4096-token condition is run only on the questions whose greedy generation hit the 2048-token cap, for all three models and the four primary question sets (GSM8K main, GSM8K held-out, TriviaQA, ARC-Challenge), with the prompt and extraction unchanged. At the time of writing 165 greedy generations hit the cap (161 DeepSeek, 2 Qwen, 2 Llama). Sampled generations are not rerun, because individual samples cannot be reproduced. The 2048-token results stay the primary numbers. The 4096-token results are reported as a labelled sensitivity analysis (how many of these questions finish, how many are then correct, and whether any conclusion changes). Which run is reported is not decided by the outcome.
+10. ARC-Challenge answer rule (extends entry 5). A reply with no readable letter counts as no answer (strict rule, primary). The share of such replies is reported for each model as a result in its own right. Crediting the option text a model writes instead of a letter was considered and is not used.
+11. Data handling. One byte in results/llama3.2-1b/logged/gsm8k-main_sample_rep20.csv (a degree sign in the model answer "-3C" for question easy_8, written as a single Windows-1252 byte) was converted to its UTF-8 form before analysis. No value in the file changed.

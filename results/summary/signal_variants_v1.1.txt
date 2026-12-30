@@ -1,0 +1,87 @@
+==============================================================================================================
+SIGNAL VARIANTS: ensembling control (H8) and span definition (H7).  Rules: PREREGISTRATION_v1.4.md entries 12 to 14.  bootstrap resamples 5000, seed 20261204
+==============================================================================================================
+
+[A] ENSEMBLING CONTROL (H8): SC vs signals built from the same five samples, on the greedy answer (same questions for every signal)
+    aggregate LP = mean answer-span probability over valid samples; agreeing LP = same over the samples that agree with the greedy answer (0 if none);
+    agreement x LP = sum of agreeing probabilities / number of valid samples.  Intervals: question-level bootstrap.
+
+  GSM8K (main+held-out)
+    model        n    acc |     LP     SC  aggLP  agrLP agr*LP |                  SC - LP | best variant                SC - best  SC beats best?
+    DeepSeek   388  0.760 |  0.764  0.925  0.734  0.829  0.935 |   +0.161 [+0.095,+0.226] |     agree_lp   -0.010 [-0.023,+0.003]  no
+    Qwen       399  0.734 |  0.720  0.929  0.646  0.748  0.930 |   +0.210 [+0.150,+0.269] |     agree_lp   -0.001 [-0.006,+0.005]  no
+    Llama      399  0.486 |  0.532  0.878  0.541  0.736  0.877 |   +0.346 [+0.286,+0.408] |     agree_lp   +0.001 [-0.005,+0.008]  no
+
+  TriviaQA (strict)
+    model        n    acc |     LP     SC  aggLP  agrLP agr*LP |                  SC - LP | best variant                SC - best  SC beats best?
+    DeepSeek   428  0.086 |  0.667  0.872  0.570  0.852  0.868 |   +0.205 [+0.096,+0.314] |     agree_lp   +0.003 [-0.004,+0.012]  no
+    Qwen       497  0.249 |  0.864  0.833  0.876  0.855  0.865 |   -0.032 [-0.068,+0.004] |       agg_lp   -0.043 [-0.078,-0.008]  no
+    Llama      452  0.188 |  0.616  0.759  0.627  0.709  0.756 |   +0.143 [+0.063,+0.220] |     agree_lp   +0.003 [-0.015,+0.023]  no
+
+  ARC-Challenge
+    model        n    acc |     LP     SC  aggLP  agrLP agr*LP |                  SC - LP | best variant                SC - best  SC beats best?
+    DeepSeek   404  0.656 |  0.550  0.825  0.592  0.663  0.835 |   +0.275 [+0.203,+0.346] |     agree_lp   -0.011 [-0.028,+0.004]  no
+    Qwen       492  0.748 |  0.763  0.787  0.693  0.684  0.811 |   +0.024 [-0.031,+0.080] |     agree_lp   -0.023 [-0.042,-0.007]  no
+    Llama      431  0.536 |  0.542  0.780  0.536  0.603  0.783 |   +0.238 [+0.169,+0.306] |     agree_lp   -0.004 [-0.019,+0.011]  no
+
+  H8 decision (entry 13): SC minus the best variant has an interval above zero in 0 of 9 cells. NOT SUPPORTED.
+
+[B] SPAN DEFINITION (H7): greedy answers, variants from the saved token logs
+    geometric mean and joint probability over the answer span; previous-mention LP = mean probability of the closest earlier occurrence of the same answer token ids.
+
+  GSM8K (main+held-out)
+    DeepSeek  span re-derivation: 388 of 388 answered questions reproduce the stored span statistics
+      n=388  acc=0.760   AUROC  LP 0.764   geometric 0.764   joint 0.783   SC 0.925   (SC - LP +0.161 [+0.098,+0.225])
+        geom_span   - LP   +0.000 [-0.000,+0.000]   SC - geom_span     +0.161 [+0.098,+0.225]   closes the gap: no
+        joint_span  - LP   +0.019 [+0.002,+0.036]   SC - joint_span    +0.142 [+0.085,+0.201]   closes the gap: no
+      previous mention: 349 of 388 answered questions have one
+        with previous mention  n= 349  accuracy 0.779  mean LP 0.9963  share LP>0.99 0.954
+        without                n=  39  accuracy 0.590  mean LP 0.9697  share LP>0.99 0.615
+        on the 349 questions with a previous mention: AUROC LP 0.776   previous-mention LP 0.765   SC 0.920   (prev - LP -0.010 [-0.070,+0.053];  SC - prev +0.155 [+0.083,+0.227];  closes the gap: no)
+    Qwen      span re-derivation: 399 of 399 answered questions reproduce the stored span statistics
+      n=399  acc=0.734   AUROC  LP 0.720   geometric 0.720   joint 0.739   SC 0.929   (SC - LP +0.210 [+0.154,+0.268])
+        geom_span   - LP   +0.000 [-0.001,+0.001]   SC - geom_span     +0.210 [+0.154,+0.268]   closes the gap: no
+        joint_span  - LP   +0.019 [+0.003,+0.037]   SC - joint_span    +0.190 [+0.136,+0.246]   closes the gap: no
+      previous mention: 371 of 399 answered questions have one
+        with previous mention  n= 371  accuracy 0.744  mean LP 0.9982  share LP>0.99 0.970
+        without                n=  28  accuracy 0.607  mean LP 0.9629  share LP>0.99 0.464
+        on the 371 questions with a previous mention: AUROC LP 0.728   previous-mention LP 0.670   SC 0.931   (prev - LP -0.058 [-0.127,+0.010];  SC - prev +0.261 [+0.203,+0.323];  closes the gap: no)
+    Llama     span re-derivation: 399 of 399 answered questions reproduce the stored span statistics
+      n=399  acc=0.486   AUROC  LP 0.532   geometric 0.532   joint 0.540   SC 0.878   (SC - LP +0.346 [+0.284,+0.409])
+        geom_span   - LP   -0.000 [-0.001,+0.000]   SC - geom_span     +0.346 [+0.284,+0.409]   closes the gap: no
+        joint_span  - LP   +0.009 [+0.003,+0.015]   SC - joint_span    +0.338 [+0.275,+0.400]   closes the gap: no
+      previous mention: 315 of 399 answered questions have one
+        with previous mention  n= 315  accuracy 0.476  mean LP 0.9917  share LP>0.99 0.917
+        without                n=  84  accuracy 0.524  mean LP 0.9256  share LP>0.99 0.083
+        on the 315 questions with a previous mention: AUROC LP 0.565   previous-mention LP 0.598   SC 0.878   (prev - LP +0.033 [-0.049,+0.112];  SC - prev +0.280 [+0.209,+0.351];  closes the gap: no)
+
+  TriviaQA (strict)
+    DeepSeek  span re-derivation: 428 of 428 answered questions reproduce the stored span statistics
+      n=428  acc=0.086   AUROC  LP 0.667   geometric 0.675   joint 0.755   SC 0.872   (SC - LP +0.205 [+0.098,+0.314])
+        geom_span   - LP   +0.008 [+0.003,+0.014]   SC - geom_span     +0.197 [+0.092,+0.304]   closes the gap: no
+        joint_span  - LP   +0.088 [+0.052,+0.129]   SC - joint_span    +0.117 [+0.030,+0.205]   closes the gap: no
+      previous mention: 84 of 428 answered questions have one
+        with previous mention  n=  84  accuracy 0.131  mean LP 0.9522  share LP>0.99 0.452
+        without                n= 344  accuracy 0.076  mean LP 0.9059  share LP>0.99 0.172
+        on the 84 questions with a previous mention: AUROC LP 0.606   previous-mention LP 0.618   SC 0.883   (prev - LP +0.011 [-0.207,+0.232];  SC - prev +0.265 [+0.062,+0.475];  closes the gap: no)
+    Qwen      span re-derivation: 499 of 499 answered questions reproduce the stored span statistics
+      n=497  acc=0.249   AUROC  LP 0.864   geometric 0.867   joint 0.874   SC 0.833   (SC - LP -0.032 [-0.066,+0.002])
+        geom_span   - LP   +0.003 [-0.006,+0.012]   SC - geom_span     -0.035 [-0.066,-0.003]   closes the gap: no
+        joint_span  - LP   +0.010 [-0.018,+0.037]   SC - joint_span    -0.042 [-0.068,-0.015]   closes the gap: no
+      previous mention: 0 of 499 answered questions have one
+        without                n= 499  accuracy 0.248  mean LP 0.6327  share LP>0.99 0.036
+    Llama     span re-derivation: 453 of 453 answered questions reproduce the stored span statistics
+      n=452  acc=0.188   AUROC  LP 0.616   geometric 0.644   joint 0.900   SC 0.759   (SC - LP +0.143 [+0.069,+0.222])
+        geom_span   - LP   +0.028 [+0.015,+0.043]   SC - geom_span     +0.115 [+0.045,+0.188]   closes the gap: no
+        joint_span  - LP   +0.284 [+0.229,+0.344]   SC - joint_span    -0.141 [-0.191,-0.093]   closes the gap: yes
+      previous mention: 2 of 453 answered questions have one
+        with previous mention  n=   2  accuracy 0.000  mean LP 0.9756  share LP>0.99 0.000
+        without                n= 451  accuracy 0.188  mean LP 0.7213  share LP>0.99 0.018
+
+  H7 decision (entry 12), GSM8K pooled: a variant closes the gap in how many of the three models?
+    geom_span   0 of 3 models evaluated
+    joint_span  0 of 3 models evaluated
+    prev_lp     0 of 3 models evaluated
+  H7 (the weakness of LP is an artifact of the span definition): NOT SUPPORTED: no variant closes the gap in two or more models; the weakness of LP is not an artifact of the span definition.
+
+DONE

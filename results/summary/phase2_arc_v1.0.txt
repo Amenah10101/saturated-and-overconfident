@@ -1,0 +1,65 @@
+====================================================================================================
+PHASE 2: ARC-CHALLENGE (4 options, model may reason). bootstrap resamples 5000, seed 20261126
+====================================================================================================
+
+[0] INTEGRITY
+  DeepSeek  rows 500  unique ids: True  all ids in the benchmark: True  stored correctness == recomputed from the key: PASS   sample file: yes
+  Qwen      rows 500  unique ids: True  all ids in the benchmark: True  stored correctness == recomputed from the key: PASS   sample file: yes
+  Llama     rows 500  unique ids: True  all ids in the benchmark: True  stored correctness == recomputed from the key: PASS   sample file: yes
+
+[1] ACCURACY, ANSWER FORMAT AND COST (greedy). Chance level = 0.25.
+    model        n    acc acc | answered answered truncated mean tok | sample acc  5-sample tok / greedy tok   methods
+    DeepSeek   500  0.532          0.657      405        93    886.2        0.560                       4.87   {'boxed': 251, 'answer-phrase': 154, 'truncated-no-answer': 92, 'no-letter': 3}
+    Qwen       500  0.736          0.748      492         1    150.8        0.720                       5.46   {'boxed': 487, 'answer-phrase': 5, 'boxed-not-a-letter': 5, 'no-letter': 2, 'truncated-no-answer': 1}
+    Llama      500  0.462          0.536      431         0    243.8        0.461                       5.05   {'boxed': 338, 'answer-phrase': 93, 'no-letter': 69}
+
+[2] LETTER-TOKEN PROBABILITY (LP mean) FROM THE GREEDY RUN, on questions with a parseable answer
+    model        n    acc mean conf  overconf    ECE  Brier         AUROC [95% CI]  conf>0.99: wrong   AURC
+    DeepSeek   405  0.657     0.920    +0.264  0.289  0.314  0.550 [0.491,0.607]    0.328 of 262   0.312
+    Qwen       492  0.748     0.958    +0.210  0.213  0.221  0.763 [0.718,0.804]    0.187 of 375   0.106
+    Llama      431  0.536     0.893    +0.357  0.389  0.406  0.542 [0.489,0.596]    0.440 of 302   0.416
+
+[3] SAME PREDICTION: LP vs SC (share of the valid samples that give the same letter as the greedy answer)  [H6]
+
+  DeepSeek   n=404  accuracy of the greedy answer on these = 0.656
+    LP               mean conf 0.920  overconf +0.264  ECE 0.290 [0.249,0.339]  Brier 0.315  AUROC 0.550  conf>0.99: 0.330 of 261  AURC 0.312
+    SC (same pred.)  mean conf 0.684  overconf +0.028  ECE 0.081 [0.066,0.127]  Brier 0.159  AUROC 0.825  conf>0.99: 0.095 of 169  AURC 0.158
+    paired AUROC difference (SC - LP) = +0.275 [+0.202, +0.348]  share of resamples with SC <= LP: 0.0000
+
+  Qwen   n=492  accuracy of the greedy answer on these = 0.748
+    LP               mean conf 0.958  overconf +0.210  ECE 0.213 [0.178,0.253]  Brier 0.221  AUROC 0.763  conf>0.99: 0.187 of 375  AURC 0.106
+    SC (same pred.)  mean conf 0.804  overconf +0.056  ECE 0.096 [0.073,0.133]  Brier 0.150  AUROC 0.787  conf>0.99: 0.096 of 291  AURC 0.124
+    paired AUROC difference (SC - LP) = +0.024 [-0.030, +0.081]  share of resamples with SC <= LP: 0.1816
+
+  Llama   n=431  accuracy of the greedy answer on these = 0.536
+    LP               mean conf 0.893  overconf +0.357  ECE 0.389 [0.347,0.440]  Brier 0.406  AUROC 0.542  conf>0.99: 0.440 of 302  AURC 0.416
+    SC (same pred.)  mean conf 0.556  overconf +0.020  ECE 0.099 [0.075,0.146]  Brier 0.200  AUROC 0.780  conf>0.99: 0.116 of 95  AURC 0.259
+    paired AUROC difference (SC - LP) = +0.238 [+0.174, +0.307]  share of resamples with SC <= LP: 0.0000
+
+[4] OTHER GREEDY SIGNALS (AUROC; paired difference to LP mean, same resamples) and, where samples exist, SC minus signal
+
+  DeepSeek
+    signal                              n         AUROC [95% CI]   signal - LP mean           [95% CI]  SC - signal           [95% CI]
+    LP mean (answer span)             405  0.550 [0.493,0.610]             +0.000 [+0.000,+0.000]       +0.275 [+0.201,+0.343]
+    LP min (answer span)              405  0.550 [0.493,0.610]             +0.000 [+0.000,+0.000]       +0.275 [+0.201,+0.343]
+    LP first token                    405  0.550 [0.493,0.610]             +0.000 [+0.000,+0.000]       +0.275 [+0.201,+0.343]
+    geo-mean prob (whole trace)       405  0.645 [0.591,0.699]             +0.096 [+0.021,+0.172]       +0.181 [+0.116,+0.244]
+    minus mean entropy (whole trace)  405  0.656 [0.602,0.710]             +0.106 [+0.032,+0.183]       +0.170 [+0.106,+0.232]
+
+  Qwen
+    signal                              n         AUROC [95% CI]   signal - LP mean           [95% CI]  SC - signal           [95% CI]
+    LP mean (answer span)             492  0.763 [0.719,0.806]             +0.000 [+0.000,+0.000]       +0.024 [-0.030,+0.079]
+    LP min (answer span)              492  0.763 [0.719,0.806]             +0.000 [+0.000,+0.000]       +0.024 [-0.030,+0.079]
+    LP first token                    492  0.763 [0.719,0.806]             +0.000 [+0.000,+0.000]       +0.024 [-0.030,+0.079]
+    geo-mean prob (whole trace)       492  0.573 [0.515,0.630]             -0.190 [-0.262,-0.118]       +0.215 [+0.156,+0.276]
+    minus mean entropy (whole trace)  492  0.585 [0.529,0.641]             -0.178 [-0.246,-0.108]       +0.202 [+0.143,+0.262]
+
+  Llama
+    signal                              n         AUROC [95% CI]   signal - LP mean           [95% CI]  SC - signal           [95% CI]
+    LP mean (answer span)             431  0.542 [0.489,0.598]             +0.000 [+0.000,+0.000]       +0.238 [+0.169,+0.305]
+    LP min (answer span)              431  0.542 [0.489,0.598]             +0.000 [+0.000,+0.000]       +0.238 [+0.169,+0.305]
+    LP first token                    431  0.542 [0.489,0.598]             +0.000 [+0.000,+0.000]       +0.238 [+0.169,+0.305]
+    geo-mean prob (whole trace)       431  0.533 [0.477,0.587]             -0.009 [-0.088,+0.071]       +0.247 [+0.179,+0.312]
+    minus mean entropy (whole trace)  431  0.545 [0.490,0.599]             +0.004 [-0.075,+0.084]       +0.234 [+0.168,+0.300]
+
+DONE

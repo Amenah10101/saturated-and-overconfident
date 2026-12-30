@@ -1,0 +1,105 @@
+MASKING TEST (entry 31): GSM8K main + held-out, same-prediction questions. Bootstrap 5000 resamples, seed 20261225.
+
+=== qwen2.5-1.5b-instruct ===
+  questions 399; with an earlier mention 396; without 3
+  recomputed original LP against stored LP: mean abs diff 0.0002, max 0.0174
+  tokens masked per question: answer 3.5, other-number 3.5 (fewer than the answer condition in 0 questions)
+
+ PRIMARY: questions with at least one earlier mention
+  n=396  correct=293  wrong=103
+  LP original                AUROC 0.715 [0.654, 0.771]   mean LP 0.996   share > 0.99 0.939
+  LP answer masked           AUROC 0.651 [0.590, 0.710]   mean LP 0.907   share > 0.99 0.485
+  LP other-number control    AUROC 0.652 [0.588, 0.713]   mean LP 0.993   share > 0.99 0.894
+  LP random control          AUROC 0.681 [0.620, 0.740]   mean LP 0.993   share > 0.99 0.889
+  SC                         AUROC 0.934 [0.903, 0.960]
+  ans minus orig             -0.064 [-0.118, -0.010]
+  ans minus other            -0.002 [-0.059, +0.057]
+  ans minus rand             -0.031 [-0.093, +0.034]
+  sc minus ans               +0.283 [+0.224, +0.344]
+  other minus orig           -0.063 [-0.104, -0.023]
+  rand minus orig            -0.034 [-0.082, +0.016]
+  OUTCOME: copying not supported
+
+ Descriptive: all answered questions
+  n=399  correct=293  wrong=106
+  LP original                AUROC 0.721 [0.663, 0.775]   mean LP 0.996   share > 0.99 0.937
+  LP answer masked           AUROC 0.643 [0.583, 0.703]   mean LP 0.908   share > 0.99 0.486
+  LP other-number control    AUROC 0.657 [0.595, 0.718]   mean LP 0.993   share > 0.99 0.892
+  LP random control          AUROC 0.685 [0.625, 0.741]   mean LP 0.993   share > 0.99 0.887
+  SC                         AUROC 0.929 [0.897, 0.957]
+  ans minus orig             -0.078 [-0.134, -0.021]
+  ans minus other            -0.014 [-0.073, +0.045]
+  ans minus rand             -0.042 [-0.107, +0.022]
+  sc minus ans               +0.286 [+0.225, +0.346]
+  other minus orig           -0.064 [-0.103, -0.024]
+  rand minus orig            -0.036 [-0.084, +0.011]
+
+=== llama3.2-1b ===
+  questions 399; with an earlier mention 392; without 7
+  recomputed original LP against stored LP: mean abs diff 0.0153, max 0.1813
+  tokens masked per question: answer 1.9, other-number 1.9 (fewer than the answer condition in 1 questions)
+
+ PRIMARY: questions with at least one earlier mention
+  n=392  correct=194  wrong=198
+  LP original                AUROC 0.497 [0.439, 0.554]   mean LP 0.965   share > 0.99 0.724
+  LP answer masked           AUROC 0.464 [0.406, 0.519]   mean LP 0.513   share > 0.99 0.046
+  LP other-number control    AUROC 0.487 [0.430, 0.544]   mean LP 0.953   share > 0.99 0.612
+  LP random control          AUROC 0.486 [0.429, 0.543]   mean LP 0.952   share > 0.99 0.638
+  SC                         AUROC 0.874 [0.839, 0.906]
+  ans minus orig             -0.033 [-0.106, +0.040]
+  ans minus other            -0.023 [-0.094, +0.046]
+  ans minus rand             -0.022 [-0.094, +0.050]
+  sc minus ans               +0.410 [+0.346, +0.475]
+  other minus orig           -0.010 [-0.036, +0.017]
+  rand minus orig            -0.011 [-0.038, +0.016]
+  OUTCOME: copying not supported
+
+ Descriptive: all answered questions
+  n=399  correct=194  wrong=205
+  LP original                AUROC 0.507 [0.451, 0.565]   mean LP 0.963   share > 0.99 0.717
+  LP answer masked           AUROC 0.454 [0.397, 0.511]   mean LP 0.519   share > 0.99 0.050
+  LP other-number control    AUROC 0.494 [0.436, 0.550]   mean LP 0.951   share > 0.99 0.607
+  LP random control          AUROC 0.493 [0.437, 0.550]   mean LP 0.950   share > 0.99 0.632
+  SC                         AUROC 0.878 [0.843, 0.910]
+  ans minus orig             -0.053 [-0.127, +0.021]
+  ans minus other            -0.040 [-0.109, +0.032]
+  ans minus rand             -0.039 [-0.112, +0.034]
+  sc minus ans               +0.424 [+0.359, +0.488]
+  other minus orig           -0.013 [-0.039, +0.014]
+  rand minus orig            -0.014 [-0.041, +0.014]
+
+=== deepseek-r1-1.5b ===
+  questions 388; with an earlier mention 386; without 2
+  recomputed original LP against stored LP: mean abs diff 0.0003, max 0.0188
+  tokens masked per question: answer 6.1, other-number 6.0 (fewer than the answer condition in 1 questions)
+
+ PRIMARY: questions with at least one earlier mention
+  n=386  correct=294  wrong=92
+  LP original                AUROC 0.766 [0.709, 0.819]   mean LP 0.994   share > 0.99 0.917
+  LP answer masked           AUROC 0.647 [0.582, 0.707]   mean LP 0.850   share > 0.99 0.163
+  LP other-number control    AUROC 0.705 [0.643, 0.764]   mean LP 0.991   share > 0.99 0.896
+  LP random control          AUROC 0.753 [0.697, 0.807]   mean LP 0.988   share > 0.99 0.886
+  SC                         AUROC 0.924 [0.886, 0.959]
+  ans minus orig             -0.119 [-0.185, -0.056]
+  ans minus other            -0.059 [-0.132, +0.012]
+  ans minus rand             -0.107 [-0.172, -0.043]
+  sc minus ans               +0.278 [+0.209, +0.349]
+  other minus orig           -0.060 [-0.092, -0.030]
+  rand minus orig            -0.012 [-0.047, +0.025]
+  OUTCOME: copying not supported
+
+ Descriptive: all answered questions
+  n=388  correct=295  wrong=93
+  LP original                AUROC 0.766 [0.710, 0.820]   mean LP 0.994   share > 0.99 0.918
+  LP answer masked           AUROC 0.643 [0.579, 0.703]   mean LP 0.851   share > 0.99 0.168
+  LP other-number control    AUROC 0.707 [0.644, 0.767]   mean LP 0.991   share > 0.99 0.897
+  LP random control          AUROC 0.755 [0.699, 0.808]   mean LP 0.988   share > 0.99 0.887
+  SC                         AUROC 0.925 [0.886, 0.958]
+  ans minus orig             -0.124 [-0.190, -0.058]
+  ans minus other            -0.065 [-0.138, +0.009]
+  ans minus rand             -0.112 [-0.180, -0.046]
+  sc minus ans               +0.282 [+0.213, +0.353]
+  other minus orig           -0.059 [-0.090, -0.030]
+  rand minus orig            -0.012 [-0.047, +0.026]
+
+OVERALL: copying not supported

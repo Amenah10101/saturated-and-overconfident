@@ -1,0 +1,14 @@
+# Recomputing the tables and figures from results/
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+
+# Running the models (src/) and the scripts that need tokenizers
+torch
+transformers
+accelerate
+
+# Rebuilding the question files (src/build_*.py)
+datasets

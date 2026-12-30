@@ -1,0 +1,11 @@
+id,difficulty,mode,seed,sample,prompt,max_new_tokens,tokens_used,truncated,got_final_answer,method,model_answer,answer_value,correct_answer,is_correct,conf_mean,conf_min,conf_first,conf_digits,span_tokens,seq_mean_logprob,mean_entropy,entropy_first_answer,entropy_span_mean
+easy_6,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,10,False,,,,,0,-0.13809258901516136,0.3355850197621572,,
+easy_18,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,94,False,,,,,0,-0.1796871057291315,0.3784486479649941,,
+easy_28,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,14000,False,,,,,0,-0.20457839250365237,0.4491405991793159,,
+easy_62,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,15,False,,,,,0,-0.17894930504296103,0.4059865020736973,,
+easy_89,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,12,False,,,,,0,-0.16851722312811926,0.3944023431307306,,
+easy_97,easy,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,300,False,,,,,0,-0.22906057678939146,0.5093170269485036,,
+hard_18,hard,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,310,False,,,,,0,-0.16181799661007726,0.37833482428667287,,
+hard_27,hard,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,1,False,,,,,0,-0.19543180530099705,0.46483396380357095,,
+hard_71,hard,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,45,False,,,,,0,-0.10942727064814542,0.27053223514679003,,
+hard_93,hard,greedy,0,0,original,4096,4096,True,False,truncated-no-answer,,,1600,False,,,,,0,-0.20255919796761138,0.45401473961193495,,

@@ -1,0 +1,11 @@
+Figure panel numbers (computed by analysis/make_figures_v1.1.py from the CSV files)
+
+GSM8K          DeepSeek  n= 388  accuracy 0.760  AUROC LP 0.764  SC 0.925  ECE LP 0.235  SC 0.041
+GSM8K          Qwen      n= 399  accuracy 0.734  AUROC LP 0.720  SC 0.929  ECE LP 0.261  SC 0.055
+GSM8K          Llama     n= 399  accuracy 0.486  AUROC LP 0.532  SC 0.878  ECE LP 0.492  SC 0.078
+TriviaQA       DeepSeek  n= 428  accuracy 0.086  AUROC LP 0.667  SC 0.872  ECE LP 0.829  SC 0.040
+TriviaQA       Qwen      n= 497  accuracy 0.249  AUROC LP 0.864  SC 0.833  ECE LP 0.385  SC 0.260
+TriviaQA       Llama     n= 452  accuracy 0.188  AUROC LP 0.616  SC 0.759  ECE LP 0.535  SC 0.216
+ARC-Challenge  DeepSeek  n= 404  accuracy 0.656  AUROC LP 0.550  SC 0.825  ECE LP 0.290  SC 0.081
+ARC-Challenge  Qwen      n= 492  accuracy 0.748  AUROC LP 0.763  SC 0.787  ECE LP 0.213  SC 0.096
+ARC-Challenge  Llama     n= 431  accuracy 0.536  AUROC LP 0.542  SC 0.780  ECE LP 0.389  SC 0.099

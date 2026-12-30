@@ -1,0 +1,4 @@
+model        n earlier word match AUROC shorter len correct len wrong
+DeepSeek   428                338         0.748        2.62      5.83
+Qwen       499                  0         0.611        2.49      3.31
+Llama      453                 11         0.820        2.44      9.02

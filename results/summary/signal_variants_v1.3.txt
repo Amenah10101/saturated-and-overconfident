@@ -1,0 +1,35 @@
+==============================================================================================================
+COPYING TEST, INTERVALS (entry 27): LP and SC AUROC with 95% intervals on GSM8K (main + held-out) answers with and without an earlier mention.  bootstrap resamples 5000, seed 20261211
+==============================================================================================================
+
+  DeepSeek: span re-derivation reproduces 388 of 388 answered questions
+    no earlier mention  n=  39  correct  23  wrong  16
+        AUROC LP 0.432 [0.246,0.627]  -> indistinguishable from chance
+        AUROC SC 0.916 [0.814,0.988]  -> above chance
+        SC - LP (entry 21 seeds) +0.484 [+0.268,+0.689]
+    earlier mention     n= 349  correct 272  wrong  77
+        AUROC LP 0.776 [0.712,0.834]  -> above chance
+        AUROC SC 0.920 [0.877,0.960]  -> above chance
+        SC - LP (entry 21 seeds) +0.145 [+0.073,+0.220]
+
+  Qwen: span re-derivation reproduces 399 of 399 answered questions
+    no earlier mention  n=  28  correct  17  wrong  11
+        AUROC LP 0.396 [0.167,0.624]  -> indistinguishable from chance
+        AUROC SC 0.906 [0.750,1.000]  -> above chance
+        SC - LP (entry 21 seeds) +0.511 [+0.262,+0.752]
+    earlier mention     n= 371  correct 276  wrong  95
+        AUROC LP 0.728 [0.664,0.789]  -> above chance
+        AUROC SC 0.931 [0.900,0.958]  -> above chance
+        SC - LP (entry 21 seeds) +0.203 [+0.144,+0.263]
+
+  Llama: span re-derivation reproduces 399 of 399 answered questions
+    no earlier mention  n=  84  correct  44  wrong  40
+        AUROC LP 0.438 [0.315,0.564]  -> indistinguishable from chance
+        AUROC SC 0.870 [0.783,0.946]  -> above chance
+        SC - LP (entry 21 seeds) +0.433 [+0.278,+0.588]
+    earlier mention     n= 315  correct 150  wrong 165
+        AUROC LP 0.565 [0.499,0.627]  -> indistinguishable from chance
+        AUROC SC 0.878 [0.840,0.912]  -> above chance
+        SC - LP (entry 21 seeds) +0.313 [+0.250,+0.377]
+
+DONE
