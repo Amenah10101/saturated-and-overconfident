@@ -1,0 +1,20 @@
+GSM8K parsing errors and their effect (analysis/grading_check_v1.0.py)
+
+answered generations checked: 18284
+stored value differs from the written value: 44
+grade changes: 8
+
+  results/deepseek-r1-1.5b/logged/gsm8k-heldout_sample_boxed.csv  heldout_easy_27 sample 0: stored 500, written -500, grade True -> False
+  results/llama3.2-1b/logged/gsm8k-main_sample.csv  easy_63 sample 0: stored 10, written -10, grade True -> False
+  results/llama3.2-1b/logged/gsm8k-main_sample_rep10.csv  medium_44 sample 3: stored 68, written 0.01471, grade True -> False
+  results/llama3.2-1b/logged/gsm8k-main_sample_rep10.csv  medium_59 sample 4: stored 85, written -85, grade True -> False
+  results/llama3.2-1b/logged/gsm8k-main_sample_rep20.csv  medium_16 sample 2: stored 20, written -20, grade True -> False
+  results/llama3.2-1b/logged/gsm8k-main_sample_rep20.csv  hard_8 sample 2: stored 50, written -50, grade True -> False
+  results/qwen2.5-1.5b-instruct/logged/gsm8k-main_greedy.csv  hard_26 sample 0: stored 300, written 0.8357, grade True -> False
+  results/qwen2.5-1.5b-instruct/logged/gsm8k-main_sample_rep20.csv  hard_27 sample 3: stored 1, written 0.5, grade True -> False
+
+Qwen GSM8K pooled accuracy: 0.734 -> 0.732
+Qwen GSM8K pooled AUROC of SC minus LP: +0.210 -> +0.206
+largest change in any SC minus signal AUROC difference: 0.006
+intervals that change side of 0 or 0.5: 0
+Analyses that need the model tokenizers are not repeated.

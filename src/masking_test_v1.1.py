@@ -1,6 +1,6 @@
 """
 masking_test_v1.1.py -- does hiding earlier mentions of the answer restore the ranking quality of answer-token probability?
-(plan entries 31 and 32 in PREREGISTRATION_v1.12.md; the "near" control is plan entry 33, added after the v1.0 results)
+(plan entries 31 and 32 in PREREGISTRATION_v1.12.md; the near control was added after the v1.0 results)
 
 For every answered GSM8K question the saved greedy tokens are passed through the model again (nothing is regenerated),
 once per condition, and the probability of the SAME answer tokens is read off:
