@@ -1,0 +1,85 @@
+[1] AURC (lower is better), exact expectation over ties; difference SC - LP, paired question-level bootstrap, 5000 resamples
+  GSM8K          DeepSeek  n=388  LP 0.110  SC 0.062  SC-LP -0.047 [-0.079, -0.018]
+  GSM8K          Qwen      n=399  LP 0.154  SC 0.065  SC-LP -0.088 [-0.127, -0.054]
+  GSM8K          Llama     n=399  LP 0.495  SC 0.246  SC-LP -0.250 [-0.301, -0.197]
+  TriviaQA       DeepSeek  n=428  LP 0.852  SC 0.795  SC-LP -0.057 [-0.099, -0.018]
+  TriviaQA       Qwen      n=497  LP 0.495  SC 0.539  SC-LP +0.043 [+0.017, +0.068]
+  TriviaQA       Llama     n=452  LP 0.716  SC 0.674  SC-LP -0.042 [-0.089, +0.005]
+  ARC-Challenge  DeepSeek  n=404  LP 0.312  SC 0.158  SC-LP -0.155 [-0.209, -0.099]
+  ARC-Challenge  Qwen      n=492  LP 0.106  SC 0.124  SC-LP +0.017 [-0.008, +0.042]
+  ARC-Challenge  Llama     n=431  LP 0.416  SC 0.259  SC-LP -0.157 [-0.208, -0.108]
+
+[2] AUROC of LP and of SC from k samples, averaged over all choices of k of the five; difference SC(k) - LP, paired bootstrap, 5000 resamples
+  GSM8K          DeepSeek  LP 0.764
+      SC k=1: 0.820   SC-LP +0.055 [-0.007, +0.119]
+      SC k=2: 0.884   SC-LP +0.120 [+0.058, +0.184]
+      SC k=3: 0.909   SC-LP +0.145 [+0.082, +0.208]
+      SC k=5: 0.925   SC-LP +0.161 [+0.097, +0.225]
+  GSM8K          Qwen      LP 0.720
+      SC k=1: 0.815   SC-LP +0.095 [+0.040, +0.152]
+      SC k=2: 0.881   SC-LP +0.162 [+0.106, +0.220]
+      SC k=3: 0.908   SC-LP +0.188 [+0.132, +0.247]
+      SC k=5: 0.929   SC-LP +0.210 [+0.152, +0.269]
+  GSM8K          Llama     LP 0.532
+      SC k=1: 0.756   SC-LP +0.224 [+0.164, +0.285]
+      SC k=2: 0.821   SC-LP +0.289 [+0.228, +0.352]
+      SC k=3: 0.850   SC-LP +0.318 [+0.256, +0.380]
+      SC k=5: 0.878   SC-LP +0.346 [+0.285, +0.408]
+  TriviaQA       DeepSeek  LP 0.667
+      SC k=1: 0.658   SC-LP -0.009 [-0.098, +0.083]
+      SC k=2: 0.748   SC-LP +0.081 [-0.015, +0.175]
+      SC k=3: 0.804   SC-LP +0.137 [+0.036, +0.236]
+      SC k=5: 0.872   SC-LP +0.205 [+0.096, +0.314]
+  TriviaQA       Qwen      LP 0.864
+      SC k=1: 0.718   SC-LP -0.146 [-0.177, -0.115]
+      SC k=2: 0.779   SC-LP -0.085 [-0.117, -0.052]
+      SC k=3: 0.807   SC-LP -0.058 [-0.091, -0.025]
+      SC k=5: 0.833   SC-LP -0.032 [-0.066, +0.002]
+  TriviaQA       Llama     LP 0.616
+      SC k=1: 0.662   SC-LP +0.046 [-0.025, +0.116]
+      SC k=2: 0.709   SC-LP +0.093 [+0.017, +0.165]
+      SC k=3: 0.734   SC-LP +0.118 [+0.040, +0.193]
+      SC k=5: 0.759   SC-LP +0.143 [+0.062, +0.220]
+  ARC-Challenge  DeepSeek  LP 0.550
+      SC k=1: 0.687   SC-LP +0.137 [+0.071, +0.204]
+      SC k=2: 0.747   SC-LP +0.197 [+0.128, +0.265]
+      SC k=3: 0.785   SC-LP +0.235 [+0.164, +0.304]
+      SC k=5: 0.825   SC-LP +0.275 [+0.203, +0.345]
+  ARC-Challenge  Qwen      LP 0.763
+      SC k=1: 0.660   SC-LP -0.103 [-0.148, -0.054]
+      SC k=2: 0.727   SC-LP -0.036 [-0.085, +0.014]
+      SC k=3: 0.758   SC-LP -0.005 [-0.056, +0.048]
+      SC k=5: 0.787   SC-LP +0.024 [-0.030, +0.080]
+  ARC-Challenge  Llama     LP 0.542
+      SC k=1: 0.645   SC-LP +0.104 [+0.045, +0.162]
+      SC k=2: 0.704   SC-LP +0.163 [+0.101, +0.224]
+      SC k=3: 0.740   SC-LP +0.198 [+0.133, +0.262]
+      SC k=5: 0.780   SC-LP +0.238 [+0.171, +0.305]
+
+[3] SC - LP in AUROC with Bonferroni intervals over 9 settings (level 1 - 0.05/9), 20000 resamples
+  GSM8K          DeepSeek  SC-LP +0.161 [+0.072, +0.250]
+  GSM8K          Qwen      SC-LP +0.210 [+0.128, +0.292]
+  GSM8K          Llama     SC-LP +0.346 [+0.257, +0.434]
+  TriviaQA       DeepSeek  SC-LP +0.205 [+0.047, +0.358]
+  TriviaQA       Qwen      SC-LP -0.032 [-0.083, +0.018]
+  TriviaQA       Llama     SC-LP +0.143 [+0.031, +0.255]
+  ARC-Challenge  DeepSeek  SC-LP +0.275 [+0.171, +0.373]
+  ARC-Challenge  Qwen      SC-LP +0.024 [-0.055, +0.103]
+  ARC-Challenge  Llama     SC-LP +0.238 [+0.142, +0.335]
+
+[4] Brier score, ECE (10 equal-width bins) and ECE (10 equal-mass bins, averaged over 200 random tie orders)
+  GSM8K          DeepSeek  Brier LP 0.235 SC 0.072 | ECE width LP 0.235 SC 0.041 | ECE mass LP 0.233 SC 0.041
+  GSM8K          Qwen      Brier LP 0.263 SC 0.087 | ECE width LP 0.261 SC 0.055 | ECE mass LP 0.261 SC 0.052
+  GSM8K          Llama     Brier LP 0.491 SC 0.145 | ECE width LP 0.492 SC 0.078 | ECE mass LP 0.492 SC 0.079
+  TriviaQA       DeepSeek  Brier LP 0.768 SC 0.069 | ECE width LP 0.829 SC 0.040 | ECE mass LP 0.829 SC 0.039
+  TriviaQA       Qwen      Brier LP 0.284 SC 0.222 | ECE width LP 0.385 SC 0.260 | ECE mass LP 0.385 SC 0.259
+  TriviaQA       Llama     Brier LP 0.451 SC 0.209 | ECE width LP 0.535 SC 0.216 | ECE mass LP 0.535 SC 0.216
+  ARC-Challenge  DeepSeek  Brier LP 0.315 SC 0.159 | ECE width LP 0.290 SC 0.081 | ECE mass LP 0.290 SC 0.077
+  ARC-Challenge  Qwen      Brier LP 0.221 SC 0.150 | ECE width LP 0.213 SC 0.096 | ECE mass LP 0.210 SC 0.088
+  ARC-Challenge  Llama     Brier LP 0.406 SC 0.200 | ECE width LP 0.389 SC 0.099 | ECE mass LP 0.386 SC 0.091
+  largest difference between equal-width and equal-mass ECE: 0.0080
+
+[5] GSM8K greedy generations with two or more different boxed values
+  DeepSeek  0 of 400
+  Qwen      0 of 400
+  Llama     0 of 400

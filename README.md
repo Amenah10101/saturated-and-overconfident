@@ -39,6 +39,7 @@ Each script writes its output to `results/summary/`.
 | `triviaqa_text_checks_v1.0.py` | Answer length and word matches on TriviaQA |
 | `lp_precision_check_v1.0.py --analyze-only` | bf16 against float32 |
 | `grading_check_v1.0.py` | Effect of GSM8K parsing errors on the results |
+| `review_additions_v1.0.py` | AURC, fewer samples, Bonferroni intervals, Brier and equal-mass ECE, boxed-answer check |
 | `src/masking_test_v1.1.py analyze` | Masking test (run as `python src/masking_test_v1.1.py analyze`) |
 | `make_gap_figure_v1.0.py` | Figure 1 |
 | `make_figures_v1.1.py` | Figures 2 and 3 |
